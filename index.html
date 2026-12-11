@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINova Connecter</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f2f2}
+header{background:#16a34a;color:white;padding:15px;text-align:center}
+.search{margin:10px} .search input{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:white;padding:15px;border-radius:15px;text-align:center;box-shadow:0 2px 5px #ccc}
+.detail{background:white;margin:10px;padding:15px;border-radius:15px;display:none}
+.btn{background:#16a34a;color:white;padding:10px;border:none;border-radius:10px;width:100%}
+nav{position:fixed;bottom:0;width:100%;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #ddd}
+</style>
+</head>
+<body>
+<header><h1>MINova Connecter</h1><p>Minova, RDC - Tout pour toi</p></header>
+<div class="search"><input id="recherche" onkeyup="chercher()" placeholder="Rechercher... Agriculture, Sante, Radio..."></div>
+<div class="grid" id="grid"></div>
+<div id="details"></div>
+<div style="height:70px"></div>
+<nav><span>Accueil</span><span>Lecons</span><span>Radio</span><span>Wallet</span><span>Profil</span></nav>
+<script>
+let data=[
+["Agriculture","Mais, Manioc, Haricot, Tomate, Chou, Pomme de terre, Oignon, Arachide, Riz, Soja - 500 lecons. Ex: Mais - Choisir semence. Pratique: Prends semence certifiee a Minova."],
+["Elevage Poulets","Poussins, Pondeuses, Poulets chair, Couveuse, Maladies, Vaccins, Vente oeufs - 500 lecons."],
+["Sante","Paludisme, Fievre, Diarrhee, Toux, Tension, Diabete, Femme enceinte, Enfant, Premiers secours - 500 lecons. SOS Hopital Minova."],
+["Medicaments","Paracetamol, Antibiotiques, Palu ACT, Vermifuge, Vitamines, SRO - 500 lecons."],
+["Doctorat","Memoire, Recherche, Bourse, CV, Lettre motivation, Universite Bukavu - 500 lecons."],
+["Creation Telephone","Ecran, Batterie, Charge, WhatsApp, Compte Google, Reparation - 500 lecons."],
+["Communication","Parler public, WhatsApp pro, Facebook, Affiche, Vente, TikTok - 500 lecons."],
+["Appel Video","WhatsApp Video, Google Meet, Zoom, Lumiere, Son, Megas - 500 lecons."],
+["Radio","RFI 98.0 FM Minova, Radio Okapi 95.3 FM Bukavu, Journal, Musique - 500 lecons."],
+["Informations","Minova, Bukavu, RDC, Prix marche, Meteo, Taux Dollar, Transport Minova-Bukavu - 500 lecons."],
+["Football Congo","Leopards, TP Mazembe, AS Vita, Linafoot, CAN - 500 lecons."],
+["Football Minova","Equipes Minova, Classement, Resultats, Prochains matchs, Tournoi - 500 lecons."],
+["Portefeuille","M-Pesa, Airtel Money, Orange Money, Epargne, Budget, Arnaque PIN - 500 lecons."],
+["Profil","Balezi - Minova. Langue: Francais / Swahili / Lingala. Favoris, Partager sur WhatsApp."]
+];
+let grid=document.getElementById('grid');
+let details=document.getElementById('details');
+function afficher(liste){
+grid.innerHTML=''; details.innerHTML='';
+liste.forEach(item=>{
+let d=document.createElement('div'); d.className='card'; d.innerHTML='<b>'+item[0]+'</b>';
+d.onclick=()=>{details.innerHTML='<div class="detail" style="display:block"><h2>'+item[0]+'</h2><p>'+item[1]+'</p><p><b>Pratique:</b> 1. Lis. 2. Fais a la maison. 3. Note dans cahier.</p><button class="btn">Jai compris</button></div>'};
+grid.appendChild(d);
+});
+}
+afficher(data);
+function chercher(){let v=document.getElementById('recherche').value.toLowerCase(); afficher(data.filter(x=>x[0].toLowerCase().includes(v)||x[1].toLowerCase().includes(v)));}
+</script>
+</body>
+</html>
